@@ -1,0 +1,27 @@
+ktor:
+  # Enables auto-reload (watched classpath) and richer dev errors. Set to false for production images.
+  development: true
+  deployment:
+    port: 8080
+    watch:
+      - classes
+      - resources
+  application:
+    modules:
+      - com.splitEz.ApplicationKt.module
+
+# When true, the app connects to PostgreSQL using Exposed on startup.
+# Connection settings come from DATABASE_JDBC_URL (or -Ddatabase.jdbc.url) — see DatabaseConfig.
+database:
+  enabled: true
+
+# Required when database.enabled is true (any one name):
+#   DATABASE_JDBC_URL, DATABASE_URL, or NEON_DATABASE_URL — full JDBC URL, e.g.
+#   postgresql://user:pass@ep-xxx.neon.tech/neondb?sslmode=require  (or jdbc:postgresql://...)
+#   Or JVM: -Ddatabase.jdbc.url=...
+#   The app also reads .env and local.properties (database.jdbc.url) from user.dir — see README.
+# Optional:
+#   DATABASE_DRIVER     defaults to org.postgresql.Driver
+#
+# User service: group creation calls GET {base}/users/email/{email} → JSON { "userId": "..." } or { "id": "..." }; 404 → invited member.
+# Set USER_SERVICE_BASE_URL, or optional HOCON key userService.baseUrl (see Application.resolveUserServiceBaseUrl).

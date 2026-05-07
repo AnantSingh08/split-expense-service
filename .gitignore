@@ -1,0 +1,21 @@
+# Env files (keep committed template)
+.env
+.env.*
+!.env.example
+*.env
+
+# Markdown (keep root README)
+*.md
+!README.md
+
+# Local / build config
+local.properties
+
+# Gradle / build
+.gradle/
+build/
+out/
+
+# IDE
+.idea/
+*.iml

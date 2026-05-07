@@ -1,0 +1,2 @@
+# Copy to local.properties (gitignored). Gradle merges this into ./gradlew run for the app JVM.
+database.jdbc.url=postgresql://USER:PASSWORD@ep-xxx.region.aws.neon.tech/neondb?sslmode=require
